@@ -136,15 +136,15 @@ Thank you for your time,
     label: 'Professor Research Outreach',
     category: 'Academic',
     summary:
-      'Approach faculty members (Name, Email, Rank, Department) as a 1st-year B.Tech CSE-AIML student (IIM Kolkata) for remote research, paper publishing, and in-person follow-up.',
+      'Approach faculty members (Name, Email, Rank, Department) as a 1st-year B.Tech CSE-AIML student (IEM Kolkata) for remote research, paper publishing, and in-person follow-up.',
     detailLabel: 'Research area, skills, or professor’s topic',
     detailPlaceholder:
       'e.g. machine learning, NLP, computer vision, or your recent work on LLMs',
     defaultSubject:
-      'Remote Research & Paper Collaboration Inquiry — B.Tech CSE-AIML (IIM Kolkata)',
+      'Remote Research & Paper Collaboration Inquiry — B.Tech CSE-AIML (IEM Kolkata)',
     defaultBody: `Dear {{salutation}},
 
-I hope you are doing well. I am a first-year B.Tech student in Computer Science & Engineering (AI & Machine Learning) at IIM Kolkata. Having looked at your work as {{rank}} in {{department}}, I am writing to respectfully inquire about a remote research opportunity under your guidance, especially in {{reason_detail}}.
+I hope you are doing well. I am a first-year B.Tech student in Computer Science & Engineering (AI & Machine Learning) at IEM Kolkata. Having looked at your work as {{rank}} in {{department}}, I am writing to respectfully inquire about a remote research opportunity under your guidance, especially in {{reason_detail}}.
 
 I am eager to contribute sincerely—whether through literature review, dataset preparation, running experiments, or implementation—with the goal of learning rigorous research methodology and working toward co-authoring a research paper together.
 
@@ -154,7 +154,7 @@ I would be glad to share my CV, coursework, and current project work if you have
 
 Respectfully,
 {{sender_name}}
-B.Tech CSE-AIML (1st Year), IIM Kolkata`,
+B.Tech CSE-AIML (1st Year), IEM Kolkata`,
   },
   {
     id: 'custom',

@@ -89,7 +89,9 @@ test('professor-research preset renders tailored remote-to-in-person research em
   assert.ok(!renderedTitled.body.includes('Dear Professor Dr.'));
   assert.ok(renderedTitled.body.includes('Associate Professor'));
   assert.ok(renderedTitled.body.includes('Computer Science and Engineering'));
-  assert.ok(renderedTitled.body.includes('IIM Kolkata'));
+  assert.ok(renderedTitled.subject.includes('IEM Kolkata'));
+  assert.ok(renderedTitled.body.includes('IEM Kolkata'));
+  assert.ok(!renderedTitled.body.includes('IIM Kolkata'));
   assert.ok(renderedTitled.body.includes('remote'));
   assert.ok(renderedTitled.body.includes('in person'));
   assert.ok(renderedTitled.body.includes('research paper'));
