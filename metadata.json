@@ -1,0 +1,6 @@
+{
+  "name": "SendCraft — Gmail Mail Merge",
+  "description": "Upload Excel or CSV contact sheets up to 50,000 recipients, select your campaign purpose, and send personalized emails directly from your signed-in Gmail account.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
