@@ -25,6 +25,7 @@ import {
   computeBatchSlice,
   encodeMimeEmail,
   getPurposePreset,
+  migrateSavedDraft,
   PURPOSE_PRESETS,
   renderPersonalizedEmail,
 } from './utils/templates';
@@ -77,13 +78,16 @@ const EMPTY_SUMMARY: ContactImportSummary = {
 
 function createInitialDraft(): CampaignDraft {
   const defaultPreset = PURPOSE_PRESETS[0];
-  const saved = loadSavedDraft();
+  const saved = migrateSavedDraft(loadSavedDraft());
+  const savedPreset = saved?.purposeId
+    ? getPurposePreset(saved.purposeId)
+    : defaultPreset;
   return {
     purposeId: saved?.purposeId || defaultPreset.id,
     customPurposeTitle: saved?.customPurposeTitle || '',
     purposeDetail: saved?.purposeDetail || '',
-    subject: saved?.subject || defaultPreset.defaultSubject,
-    body: saved?.body || defaultPreset.defaultBody,
+    subject: saved?.subject || savedPreset.defaultSubject,
+    body: saved?.body || savedPreset.defaultBody,
     senderDisplayName: saved?.senderDisplayName || '',
     replyTo: saved?.replyTo || '',
     uploadedDraftName: saved?.uploadedDraftName || '',

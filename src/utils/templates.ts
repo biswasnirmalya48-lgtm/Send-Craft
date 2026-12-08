@@ -1,4 +1,4 @@
-import { ContactRow, PurposePreset } from '../types/campaign';
+import { CampaignDraft, ContactRow, PurposePreset } from '../types/campaign';
 import { extractFacultyFields, normalizeHeaderKey } from './contacts';
 
 export const PURPOSE_PRESETS: PurposePreset[] = [
@@ -141,18 +141,18 @@ Thank you for your time,
     detailPlaceholder:
       'e.g. machine learning, NLP, computer vision, or your recent work on LLMs',
     defaultSubject:
-      'Remote Research & Paper Collaboration Inquiry — B.Tech CSE-AIML (IEM Kolkata)',
+      'Request for remote research opportunity - B.Tech CSE-AIML, IEM Kolkata',
     defaultBody: `Dear {{salutation}},
 
-I hope you are doing well. I am a first-year B.Tech student in Computer Science & Engineering (AI & Machine Learning) at IEM Kolkata. Having looked at your work as {{rank}} in {{department}}, I am writing to respectfully inquire about a remote research opportunity under your guidance, especially in {{reason_detail}}.
+I hope you are doing well. My name is {{sender_name}}, and I am a first-year B.Tech student in CSE (AI & Machine Learning) at IEM Kolkata. I came across your profile as {{rank}} in {{department}} and found your work in {{reason_detail}} really interesting.
 
-I am eager to contribute sincerely—whether through literature review, dataset preparation, running experiments, or implementation—with the goal of learning rigorous research methodology and working toward co-authoring a research paper together.
+Even though I am in my first year, I am keen to start learning research early and would love to help out remotely with any ongoing work in your group, whether with literature review, data work, coding, or running experiments. Over time, I hope to learn proper research practices under your guidance and contribute enough to work toward publishing a research paper together.
 
-To begin, I would be grateful to collaborate remotely so I can demonstrate consistency and meaningful progress. If the research goes well and you see value in deeper collaboration, I would also be very happy to explore continuing the work with you in person.
+Starting remotely would make it easy for me to stay consistent alongside my college classes. If the work goes well and you feel it would be helpful, I would also be very happy to continue researching with you in person later on.
 
-I would be glad to share my CV, coursework, and current project work if you have any suitable openings. Thank you very much for your time and consideration.
+If you have any opening for a student helper, I would be glad to share my CV and the projects I have been building so far. Thank you so much for your time, and I look forward to hearing from you.
 
-Respectfully,
+Warm regards,
 {{sender_name}}
 B.Tech CSE-AIML (1st Year), IEM Kolkata`,
   },
@@ -177,6 +177,57 @@ Best regards,
 
 export function getPurposePreset(purposeId: string): PurposePreset {
   return PURPOSE_PRESETS.find((p) => p.id === purposeId) ?? PURPOSE_PRESETS[0];
+}
+
+const LEGACY_PROFESSOR_SUBJECT_SIGNATURES = [
+  'Remote Research & Paper Collaboration Inquiry',
+];
+
+const LEGACY_PROFESSOR_BODY_SIGNATURES = [
+  'I am eager to contribute sincerely',
+  'respectfully inquire about a remote research opportunity',
+];
+
+export function migrateSavedDraft(
+  saved: Partial<CampaignDraft> | null
+): Partial<CampaignDraft> | null {
+  if (!saved) return null;
+
+  const replaceIimWithIem = (value?: string): string | undefined =>
+    typeof value === 'string'
+      ? value.replace(/\bIIM\s*,?\s*Kolkata\b/gi, 'IEM Kolkata')
+      : value;
+
+  const hasUploadedDraft = Boolean(saved.uploadedDraftName?.trim());
+
+  if (saved.purposeId === 'professor-research' && !hasUploadedDraft) {
+    const preset = getPurposePreset('professor-research');
+    const savedSubject = saved.subject ?? '';
+    const savedBody = saved.body ?? '';
+    const isLegacySubject =
+      LEGACY_PROFESSOR_SUBJECT_SIGNATURES.some((sig) =>
+        savedSubject.includes(sig)
+      ) || /\bIIM\s*,?\s*Kolkata\b/i.test(savedSubject);
+    const isLegacyBody = LEGACY_PROFESSOR_BODY_SIGNATURES.some((sig) =>
+      savedBody.includes(sig)
+    );
+
+    return {
+      ...saved,
+      subject: isLegacySubject
+        ? preset.defaultSubject
+        : replaceIimWithIem(saved.subject),
+      body: isLegacyBody
+        ? preset.defaultBody
+        : replaceIimWithIem(saved.body),
+    };
+  }
+
+  return {
+    ...saved,
+    subject: replaceIimWithIem(saved.subject),
+    body: replaceIimWithIem(saved.body),
+  };
 }
 
 export interface RenderTemplateInput {

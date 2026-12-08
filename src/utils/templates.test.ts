@@ -4,6 +4,7 @@ import {
   computeBatchSlice,
   encodeMimeEmail,
   getPurposePreset,
+  migrateSavedDraft,
   renderPersonalizedEmail,
 } from './templates';
 import { ContactRow } from '../types/campaign';
@@ -124,6 +125,33 @@ test('professor-research preset renders tailored remote-to-in-person research em
   assert.ok(renderedUntitled.body.includes('Dear Professor Subhajit Chatterjee,'));
   assert.ok(renderedUntitled.body.includes('Assistant Professor in Machine Intelligence Unit'));
   assert.ok(renderedUntitled.body.includes('AI and Machine Learning'));
+  assert.ok(!renderedUntitled.subject.includes('IIM'));
+  assert.ok(!renderedUntitled.body.includes('IIM'));
+});
+
+test('migrateSavedDraft upgrades cached legacy IIM Kolkata professor drafts to the new IEM Kolkata template', () => {
+  const preset = getPurposePreset('professor-research');
+  const migrated = migrateSavedDraft({
+    purposeId: 'professor-research',
+    subject:
+      'Remote Research & Paper Collaboration Inquiry — B.Tech CSE-AIML (IIM Kolkata)',
+    body: 'I am a first-year B.Tech student at IIM Kolkata. I am eager to contribute sincerely—whether through literature review.',
+  });
+
+  assert.equal(migrated?.subject, preset.defaultSubject);
+  assert.equal(migrated?.body, preset.defaultBody);
+  assert.ok(migrated?.subject?.includes('IEM Kolkata'));
+  assert.ok(!migrated?.subject?.includes('IIM'));
+  assert.ok(!migrated?.body?.includes('IIM'));
+
+  const uploaded = migrateSavedDraft({
+    purposeId: 'professor-research',
+    uploadedDraftName: 'my-draft.eml',
+    subject: 'Custom subject from IIM Kolkata',
+    body: 'Custom body from IIM Kolkata',
+  });
+  assert.equal(uploaded?.subject, 'Custom subject from IEM Kolkata');
+  assert.equal(uploaded?.body, 'Custom body from IEM Kolkata');
 });
 
 test('encodeMimeEmail produces valid base64url RFC 2822 message without header injection', () => {
