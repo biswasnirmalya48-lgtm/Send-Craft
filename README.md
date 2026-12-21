@@ -1,5 +1,7 @@
 # SendCraft — Gmail Mail Merge
 
+**Live app:** https://send-craft.vercel.app
+
 SendCraft is a pure client-side Gmail mail merge web application built with React, TypeScript, and Vite. Upload an Excel or CSV contact sheet, choose a campaign purpose or upload your own draft email, preview every personalized message live, and send directly from your signed-in Gmail account—no backend server or paid AI APIs required.
 
 ## Features
