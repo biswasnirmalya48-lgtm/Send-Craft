@@ -70,3 +70,7 @@ SendCraft builds to a standard static bundle (`dist/`):
     ├── types/                    # Shared TypeScript interfaces
     └── utils/                    # Column detection, template rendering, draft parser, auth errors & tests
 ```
+
+## License
+
+MIT License. Copyright (c) 2026 Nirmalya Biswas. See [LICENSE](LICENSE) for the full text.
